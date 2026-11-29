@@ -86,13 +86,14 @@ func (img *Image[T]) fillChannelDataWithSizeAndColour(colour color.Color) (err e
 
 	// Prepare the pixel.
 	var p Pixel[T]
-	err = img.PreparePixel(colour, &p)
+	err = img.PreparePixel_Common(colour, &p)
 	if err != nil {
 		return err
 	}
 
-	// Read rows from bottom to top.
-	for y := yLast; y >= 0; y-- {
+	// Write rows from bottom to top.
+	// Coordinates x and y are iterated inside the target image.
+	for y := 0; y <= yLast; y++ {
 		rowRed = make(Row[T], 0, img.Settings.Width)
 		rowGreen = make(Row[T], 0, img.Settings.Width)
 		rowBlue = make(Row[T], 0, img.Settings.Width)
@@ -262,11 +263,10 @@ func (img *Image[T]) fillChannelData_RGBA(src image.Image) (err error) {
 	yLast := int(img.Settings.Height - 1)
 	xLast := int(img.Settings.Width - 1)
 	var rowRed, rowGreen, rowBlue, rowAlpha Row[T]
-	var abstractPixel color.Color
-	var pd *PixelData
 	var p Pixel[T]
 
 	// Read rows from bottom to top.
+	// Coordinates x and y are iterated inside the source image.
 	for y := yLast; y >= 0; y-- {
 		rowRed = make(Row[T], 0, img.Settings.Width)
 		rowGreen = make(Row[T], 0, img.Settings.Width)
@@ -274,22 +274,9 @@ func (img *Image[T]) fillChannelData_RGBA(src image.Image) (err error) {
 		rowAlpha = make(Row[T], 0, img.Settings.Width)
 
 		for x := 0; x <= xLast; x++ {
-			abstractPixel = src.At(x, y)
-
-			pd, err = GetPixelData_RGBA(abstractPixel)
+			err = img.PreparePixel_RGBA(src.At(x, y), &p)
 			if err != nil {
 				return err
-			}
-
-			switch img.Settings.ChannelPixelFormat {
-			case PixelFormat_Integer_1B:
-				p = MakePixel_I1B_8bit[T](pd, img.Settings.AlphaChannelMode)
-
-			case PixelFormat_Integer_2B:
-				p = MakePixel_I2B_8bit[T](pd, img.Settings.AlphaChannelMode)
-
-			case PixelFormat_Float_4B:
-				p = MakePixel_F4B_8bit[T](pd, img.Settings.AlphaChannelMode)
 			}
 
 			rowRed = append(rowRed, p.R)
@@ -317,11 +304,10 @@ func (img *Image[T]) fillChannelData_NRGBA(src image.Image) (err error) {
 	yLast := int(img.Settings.Height - 1)
 	xLast := int(img.Settings.Width - 1)
 	var rowRed, rowGreen, rowBlue, rowAlpha Row[T]
-	var abstractPixel color.Color
-	var pd *PixelData
 	var p Pixel[T]
 
 	// Read rows from bottom to top.
+	// Coordinates x and y are iterated inside the source image.
 	for y := yLast; y >= 0; y-- {
 		rowRed = make(Row[T], 0, img.Settings.Width)
 		rowGreen = make(Row[T], 0, img.Settings.Width)
@@ -329,22 +315,9 @@ func (img *Image[T]) fillChannelData_NRGBA(src image.Image) (err error) {
 		rowAlpha = make(Row[T], 0, img.Settings.Width)
 
 		for x := 0; x <= xLast; x++ {
-			abstractPixel = src.At(x, y)
-
-			pd, err = GetPixelData_NRGBA(abstractPixel)
+			err = img.PreparePixel_NRGBA(src.At(x, y), &p)
 			if err != nil {
 				return err
-			}
-
-			switch img.Settings.ChannelPixelFormat {
-			case PixelFormat_Integer_1B:
-				p = MakePixel_I1B_8bit[T](pd, img.Settings.AlphaChannelMode)
-
-			case PixelFormat_Integer_2B:
-				p = MakePixel_I2B_8bit[T](pd, img.Settings.AlphaChannelMode)
-
-			case PixelFormat_Float_4B:
-				p = MakePixel_F4B_8bit[T](pd, img.Settings.AlphaChannelMode)
 			}
 
 			rowRed = append(rowRed, p.R)
@@ -382,8 +355,7 @@ func (img *Image[T]) fillChannelData_Common(src image.Image) (err error) {
 		rowAlpha = make(Row[T], 0, img.Settings.Width)
 
 		for x := 0; x <= xLast; x++ {
-			// Prepare the pixel.
-			err = img.PreparePixel(src.At(x, y), &p)
+			err = img.PreparePixel_Common(src.At(x, y), &p)
 			if err != nil {
 				return err
 			}

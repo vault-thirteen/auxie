@@ -82,9 +82,9 @@ func GetPixelData_NRGBA(abstractPixel color.Color) (pd *PixelData, err error) {
 	return pd, nil
 }
 
-// GetPixelData_Abstract reads pixel information from a common interface.
+// GetPixelData_Common reads pixel information from a common interface.
 // Common interface returns pixel with a pre-multiplied 16-bit colour data.
-func GetPixelData_Abstract(abstractPixel color.Color) (pd *PixelData, err error) {
+func GetPixelData_Common(abstractPixel color.Color) (pd *PixelData, err error) {
 	r_temp, g_temp, b_temp, a_temp := abstractPixel.RGBA()
 
 	pd = &PixelData{

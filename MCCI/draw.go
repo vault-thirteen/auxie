@@ -116,7 +116,7 @@ func (img *Image[T]) FillWithColour(colour color.Color, dstArea *Area[Size]) (er
 
 	// Prepare the pixel.
 	var p Pixel[T]
-	err = img.PreparePixel(colour, &p)
+	err = img.PreparePixel_Common(colour, &p)
 	if err != nil {
 		return err
 	}
@@ -144,22 +144,68 @@ func (img *Image[T]) FillWithColour(colour color.Color, dstArea *Area[Size]) (er
 	return nil
 }
 
-func (img *Image[T]) PreparePixel(colour color.Color, p *Pixel[T]) (err error) {
+func (img *Image[T]) PreparePixel_Common(colour color.Color, p *Pixel[T]) (err error) {
 	var pd *PixelData
-	pd, err = GetPixelData_Abstract(colour)
+	pd, err = GetPixelData_Common(colour)
 	if err != nil {
 		return err
 	}
 
 	switch img.Settings.ChannelPixelFormat {
 	case PixelFormat_Integer_1B:
-		*p = MakePixel_I1B_16bit[T](pd, img.Settings.AlphaChannelMode)
+		*p = MakePixel_I1B_From16bit[T](pd, img.Settings.AlphaChannelMode)
 
 	case PixelFormat_Integer_2B:
-		*p = MakePixel_I2B_16bit[T](pd, img.Settings.AlphaChannelMode)
+		*p = MakePixel_I2B_From16bit[T](pd, img.Settings.AlphaChannelMode)
 
 	case PixelFormat_Float_4B:
-		*p = MakePixel_F4B_16bit[T](pd, img.Settings.AlphaChannelMode)
+		*p = MakePixel_F4B_From16bit[T](pd, img.Settings.AlphaChannelMode)
+
+	default:
+		return errors.ErrorFromText(Err_UnsupportedChannelPixelFormat)
+	}
+
+	return nil
+}
+func (img *Image[T]) PreparePixel_RGBA(colour color.Color, p *Pixel[T]) (err error) {
+	var pd *PixelData
+	pd, err = GetPixelData_RGBA(colour)
+	if err != nil {
+		return err
+	}
+
+	switch img.Settings.ChannelPixelFormat {
+	case PixelFormat_Integer_1B:
+		*p = MakePixel_I1B_From8bit[T](pd, img.Settings.AlphaChannelMode)
+
+	case PixelFormat_Integer_2B:
+		*p = MakePixel_I2B_From8bit[T](pd, img.Settings.AlphaChannelMode)
+
+	case PixelFormat_Float_4B:
+		*p = MakePixel_F4B_From8bit[T](pd, img.Settings.AlphaChannelMode)
+
+	default:
+		return errors.ErrorFromText(Err_UnsupportedChannelPixelFormat)
+	}
+
+	return nil
+}
+func (img *Image[T]) PreparePixel_NRGBA(colour color.Color, p *Pixel[T]) (err error) {
+	var pd *PixelData
+	pd, err = GetPixelData_NRGBA(colour)
+	if err != nil {
+		return err
+	}
+
+	switch img.Settings.ChannelPixelFormat {
+	case PixelFormat_Integer_1B:
+		*p = MakePixel_I1B_From8bit[T](pd, img.Settings.AlphaChannelMode)
+
+	case PixelFormat_Integer_2B:
+		*p = MakePixel_I2B_From8bit[T](pd, img.Settings.AlphaChannelMode)
+
+	case PixelFormat_Float_4B:
+		*p = MakePixel_F4B_From8bit[T](pd, img.Settings.AlphaChannelMode)
 
 	default:
 		return errors.ErrorFromText(Err_UnsupportedChannelPixelFormat)

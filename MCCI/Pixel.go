@@ -15,10 +15,10 @@ type Pixel[T IPixel] struct {
 	A T
 }
 
-// MakePixel_I1B_8bit makes a pixel using 8-bit integer values.
+// MakePixel_I1B_From8bit makes a pixel using 8-bit integer values.
 // Such pixel stores data within a [0..255] range.
 // Source must have 8-bit colour information.
-func MakePixel_I1B_8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
+func MakePixel_I1B_From8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
 	switch alphaChannelMode {
 	case AlphaChannelMode_Straight:
 		p = Pixel[T]{
@@ -40,10 +40,10 @@ func MakePixel_I1B_8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMo
 	return p
 }
 
-// MakePixel_I1B_16bit makes a pixel using 8-bit integer values.
+// MakePixel_I1B_From16bit makes a pixel using 8-bit integer values.
 // Such pixel stores data within a [0..255] range.
 // Source must have 16-bit colour information.
-func MakePixel_I1B_16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
+func MakePixel_I1B_From16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
 	switch alphaChannelMode {
 	case AlphaChannelMode_Straight:
 		p = Pixel[T]{
@@ -65,10 +65,10 @@ func MakePixel_I1B_16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelM
 	return p
 }
 
-// MakePixel_I2B_8bit makes a pixel using 16-bit integer values.
+// MakePixel_I2B_From8bit makes a pixel using 16-bit integer values.
 // Such pixel stores data within a [0..65535] range.
 // Source must have 8-bit colour information.
-func MakePixel_I2B_8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
+func MakePixel_I2B_From8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
 	switch alphaChannelMode {
 	case AlphaChannelMode_Straight:
 		p = Pixel[T]{
@@ -90,10 +90,10 @@ func MakePixel_I2B_8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMo
 	return p
 }
 
-// MakePixel_I2B_16bit makes a pixel using 16-bit integer values.
+// MakePixel_I2B_From16bit makes a pixel using 16-bit integer values.
 // Such pixel stores data within a [0..65535] range.
 // Source must have 16-bit colour information.
-func MakePixel_I2B_16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
+func MakePixel_I2B_From16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
 	switch alphaChannelMode {
 	case AlphaChannelMode_Straight:
 		p = Pixel[T]{
@@ -115,17 +115,17 @@ func MakePixel_I2B_16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelM
 	return p
 }
 
-// MakePixel_F4B_8bit makes a pixel using 32-bit floating point values.
+// MakePixel_F4B_From8bit makes a pixel using 32-bit floating point values.
 // Such pixel stores data in a normalised form, i.e. within a [0..1] range.
 // Source must have 8-bit colour information.
-func MakePixel_F4B_8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
+func MakePixel_F4B_From8bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
 	return makePixel_F4B[T](pd, float32(math.MaxUint8), alphaChannelMode)
 }
 
-// MakePixel_F4B_16bit makes a pixel using 32-bit floating point values.
+// MakePixel_F4B_From16bit makes a pixel using 32-bit floating point values.
 // Such pixel stores data in a normalised form, i.e. within a [0..1] range.
 // Source must have 16-bit colour information.
-func MakePixel_F4B_16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
+func MakePixel_F4B_From16bit[T IPixel](pd *PixelData, alphaChannelMode AlphaChannelMode) (p Pixel[T]) {
 	return makePixel_F4B[T](pd, float32(math.MaxUint16), alphaChannelMode)
 }
 
